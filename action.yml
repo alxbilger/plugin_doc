@@ -1,0 +1,31 @@
+name: 'Generate doc'
+description: 'Generate the documentation of a SOFA plugin'
+inputs:
+  plugin_name:
+    description: 'Name of the plugin'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+#    - name: Install SOFA binaries and setting up environment
+#      id: sofa
+#      uses: sofa-framework/sofa-setup-action@v5
+#      with:
+#        sofa_root: ${{ github.workspace }}/sofa
+#        sofa_version: ${{ matrix.sofa_branch }}
+#        sofa_scope: 'full'
+#        sofa_with_sofapython3: 'true'
+
+    - name: Checkout source code
+      uses: actions/checkout@v4
+      with:
+        path: 'SofaDocGenerator'
+
+    - name: Generate doc
+      shell: bash
+      run: |
+        echo $SOFA_ROOT
+        export PYTHONPATH=$SOFA_ROOT/plugins/SofaPython3/lib/python3/site-packages:$PYTHONPATH
+        echo $PYTHONPATH
+        
+        python ${{ github.workspace }}/SofaDocGenerator/generate_doc.py ${{ inputs.plugin_name }}
